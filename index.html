@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Anatomy II Quiz - Ay Visal</title>
+  
+  <!-- Khmer Font Support -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- React CDN -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    body { margin: 0; padding: 0; background: #f5f3ff; -webkit-tap-highlight-color: transparent; }
+    #root { width: 100%; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    const allQuestions = [
+      { id: 1, question: "១. អារម្មណ៍ស្រេកទឹកកើនឡើងនៅពេលណា?", options: ["the levels of angiotensin II increase.", "the osmolality of the blood decreases", "blood pressure increases", "renin secretion decreases"], answer: 0 },
+      { id: 2, question: "២. Insensible perspiration (ការបែកញើសសម្ងាត់) មានលក្ខណៈដូចម្តេច?", options: ["is lost through sweat glands.", "results in heat loss from the body.", "increases when ADH secretion increases", "results in the loss of solutes, such as Na+ and Cl-"], answer: 1 },
+      { id: 3, question: "៣. ស្ថិតិភាពនិងបរិមាណនៃសារធាតុរាវរាងកាយ ត្រូវបានគ្រប់គ្រងជាចម្បងដោយ", options: ["skin.", "lungs.", "kidneys.", "heart.", "spleen"], answer: 2 },
+      { id: 4, question: "៤. តើលក្ខខណ្ឌទាំងនេះមួយណាដែលបន្ថយបរិមាណសារធាតុរាវក្រៅកោសិកា?", options: ["constriction of afferent arterioles.", "increased ADH secretion", "decreased ANH secretion", "decreased aldosterone secretion.", "stimulation of sympathetic nerves to the kidneys"], answer: 1 },
+      { id: 5, question: "៥. តើមួយណាជាលទ្ធផលដែលការកំហាប់ Na+ កើនឡើងក្នុងឈាម?", options: ["decrease in ADH secretion.", "decrease in aldosterone secretion", "increase in ANH", "decrease in renin secretion"], answer: 2 },
+      { id: 6, question: "៦. តើយន្តការមួយណាដែលគ្រប់គ្រង osmolality ឈាមសំខាន់បំផុត?", options: ["ADH.", "renin-angiotensin-aldosterone", "ANH", "parathyroid hormone"], answer: 0 },
+      { id: 7, question: "៧. A decrease in extracellular K+ (ការថយចុះ K+ ក្រៅកោសិកា) បណ្តាលអ្វី?", options: ["produces depolarization of the plasma membrane.", "results when aldosterone levels increase.", "occurs when tissues are damaged (e.g., in burn patients)", "increases ANH secretion", "increases PTH secretion"], answer: 1 },
+      { id: 8, question: "៨. ការប្រមូលផ្តុំ Calcium ion ក្នុងឈាមថយចុះនៅពេលណា?", options: ["vitamin D levels are lower than normal.", "calcitonin secretion decreases", "parathyroid hormone secretion increases", "All of these are correct"], answer: 3 },
+      { id: 9, question: "៩. The major route of the water loss from the body is (ផ្លូវចម្បងនៃការបាត់បង់ទឹកពីរាងកាយ)?", options: ["Sweat", "Urine", "Lungs", "Feces"], answer: 1 },
+      { id: 10, question: "១០. Loss of a large volume of sweat will (ការបាត់បង់ញើសច្រើននឹងបណ្តាល)?", options: ["decrease the hematocrit", "increase the blood pressure", "increase the osmolality of body fluids", "decrease the osmolality of body fluids."], answer: 2 },
+      { id: 11, question: "១១. A person working in the hot sun loses the greatest amount of water from the (មនុស្សធ្វើការក្រោមពន្លឺថ្ងៃក្តៅបាត់បង់ទឹកច្រើនបំផុតតាមរយៈ)?", options: ["lungs", "urine", "skin", "GI tract"], answer: 2 },
+      { id: 12, question: "១២. The predominant extracellular cation is (ប្រភពអ៊ុយវិជ្ជមានចម្បងក្នុងរាងកាយក្រៅកោសិកា)?", options: ["bicarbonate", "sodium", "chloride", "potassium", "hydrogen ion"], answer: 1 },
+      { id: 13, question: "១៣. What primarily triggers the sensation of thirst? (អ្វីដែលបណ្តាលឱ្យមានអារម្មណ៍ស្រេកទឹក?)", options: ["High plasma calcium", "Low plasma potassium.", "Elevated urine output", "Increased osmolality and decreased blood pressure."], answer: 3 },
+      { id: 14, question: "១៤. Which brain structure is primarily responsible for detecting changes in blood osmolality? (តំបន់ខួរក្បាលណាដែលចាប់បានការផ្លាស់ប្តូរ osmolality ក្នុងឈាម?)", options: ["Medulla oblongata", "Cerebellum.", "Hypothalamus.", "Pituitary gland"], answer: 2 },
+      { id: 15, question: "១៥. What is the role of osmoreceptors in the hypothalamus? (តួនាទីរបស់ osmoreceptors ក្នុង hypothalamus?)", options: ["Detect high blood glucose", "Monitor cerebrospinal fluid pressure.", "Detect changes in blood osmolality.", "Trigger aldosterone release"], answer: 2 },
+      { id: 16, question: "១៦. Which hormone is secreted in response to increased extracellular fluid osmolality? (អ័រម៉ូនណាត្រូវបានបញ្ចេញនៅពេល osmolality ក្រៅកោសិកាកើនឡើង?)", options: ["Aldosterone", "Atrial natriuretic hormone.", "Antidiuretic hormone.", "Renin"], answer: 2 },
+      { id: 17, question: "១៧. What is the main effect of ADH on the kidneys? (ផលប៉ះពាល់ចម្បងរបស់ ADH លើតំរងនោម?)", options: ["Increase Na+ reabsorption.", "Increase water reabsorption.", "Increase K+ secretion", "Increase urine output"], answer: 1 },
+      { id: 18, question: "១៨. What reduces the sensation of thirst after a small volume of fluid is ingested? (អ្វីដែលកាត់បន្ថយអារម្មណ៍ស្រេកទឹកបន្ទាប់ពីផឹកទឹកបន្តិច?)", options: ["Plasma sodium increases", "Plasma osmolality drops immediately", "Water enters cells.", "Wetting of oral mucosa and stretch of GI tract."], answer: 3 },
+      { id: 19, question: "១៩. What role does the juxtaglomerular apparatus play in thirst regulation? (តួនាទីរបស់ juxtaglomerular apparatus ក្នុងការគ្រប់គ្រងអារម្មណ៍ស្រេកទឹក?)", options: ["Produces aldosterone directly", "Detects sodium loss.", "Secretes ADH", "Releases renin in response to low BP."], answer: 3 },
+      { id: 20, question: "២០. Which condition triggers the secretion of renin? (ស្ថានភាពណាដែលបណ្តាលឱ្យ renin ត្រូវបានបញ្ចេញ?)", options: ["High potassium levels", "High blood pressure.", "Elevated blood calcium", "Low blood pressure in the afferent arteriole."], answer: 3 },
+      { id: 21, question: "២១. What is the result of increased renin secretion? (លទ្ធផលនៃការកើនឡើង renin?)", options: ["ADH secretion decreases.", "Aldosterone secretion increases.", "Plasma osmolality increases", "Urine output increases"], answer: 1 },
+      { id: 22, question: "២២. Which hormone reduces blood volume by promoting Na+ loss in urine? (អ័រម៉ូនណាថយ blood volume ដោយបង្កើន Na+ ក្នុងទឹកនោម?)", options: ["Renin", "Aldosterone.", "ADH", "ANH."], answer: 3 },
+      { id: 23, question: "២៣. Which two hormones help conserve body water during dehydration? (អ័រម៉ូនពីរណាជួយការពារទឹកក្នុងខ្លួននៅពេលខ្វះទឹក?)", options: ["ADH and renin.", "ADH and aldosterone.", "ANH and aldosterone", "Renin and ANH"], answer: 1 },
+      { id: 24, question: "២៤. Which of the following is true during dehydration? (ចំណុចណាមួយត្រឹមត្រូវក្នុងពេលខ្វះទឹក?)", options: ["Urine becomes dilute", "Plasma volume increases.", "ADH secretion increases.", "ANH secretion increases"], answer: 2 },
+      { id: 25, question: "២៥. Which hormone is directly responsible for increasing water reabsorption in the kidneys? (អ័រម៉ូនណាដែលទទួលខុសត្រូវដោយផ្ទាល់ក្នុងការបង្កើន water reabsorption?)", options: ["Renin", "Aldosterone.", "ADH.", "ANH"], answer: 2 },
+      { id: 26, question: "២៦. An increase in extracellular fluid osmolality stimulates which of the following? (ការកើនឡើង osmolality ក្រៅកោសិកាបង្ករអ្វីខ្លះ?)", options: ["Decreased thirst", "Reduced ADH secretion.", "Increased thirst and ADH secretion.", "Increased aldosterone secretion"], answer: 2 },
+      { id: 27, question: "២៧. What is the role of osmoreceptors in ADH regulation? (តួនាទីរបស់ osmoreceptors ក្នុងការគ្រប់គ្រង ADH?)", options: ["Detect blood pressure changes.", "Detect sodium levels", "Detect changes in blood osmolality.", "Control aldosterone levels"], answer: 2 },
+      { id: 28, question: "២៨. What happens when blood osmolality falls below normal? (អ្វីកើតឡើងនៅពេល blood osmolality ធ្លាក់ក្រោមធម្មតា?)", options: ["Thirst is stimulated", "ADH secretion increases.", "Water reabsorption increases", "Urine output increases."], answer: 3 },
+      { id: 29, question: "២៩. Which two systems regulate osmolality in the body? (ប្រព័ន្ធពីរណាដែលគ្រប់គ្រង osmolality?)", options: ["Nervous and digestive.", "Renal and muscular", "Thirst and ADH.", "Endocrine and skeletal"], answer: 2 },
+      { id: 30, question: "៣០. What condition triggers the strongest ADH response? (ស្ថានភាពណាដែលបង្ករការឆ្លើយតប ADH ខ្លាំងបំផុត?)", options: ["Low blood potassium.", "Hypernatremia.", "Low osmolality", "Low plasma calcium"], answer: 1 },
+      { id: 31, question: "៣១. What happens to hematocrit during severe dehydration? (hematocrit ប្រែប្រួលដូចម្តេចនៅពេលខ្វះទឹកធ្ងន់ធ្ងរ?)", options: ["Decreases.", "Increases.", "Remains unchanged", "Drops then rises"], answer: 1 },
+      { id: 32, question: "៣២. Why does ADH increase during hemorrhage? (ហេតុអ្វី ADH កើនឡើងក្នុងពេលបាត់បង់ឈាម?)", options: ["To promote urination", "To dilute sodium.", "To decrease heart rate", "To retain water and increase blood volume."], answer: 3 },
+      { id: 33, question: "៣៣. What effect does a high osmolality environment have on hypothalamic osmoreceptors? (ស្ថានភាព osmolality ខ្ពស់មានផលប៉ះពាល់ដូចម្តេចលើ hypothalamic osmoreceptors?)", options: ["They swell.", "They shrink.", "They remain unchanged", "They increase protein synthesis"], answer: 1 },
+      { id: 34, question: "៣៤. Which of the following is NOT an effect of ADH secretion? (ចំណុចណាមួយមិនមែនជាផលប៉ះពាល់របស់ ADH?)", options: ["Reduced urine volume", "Increased plasma volume.", "Decreased blood osmolality", "Increased sodium reabsorption."], answer: 3 },
+      { id: 35, question: "៣៥. Which stimulus causes both increased thirst and ADH secretion? (ការរំញោចណាដែលបណ្តាលឱ្យ thirst និង ADH ទាំងពីរកើនឡើង?)", options: ["Low potassium", "Decreased plasma calcium.", "Increased plasma osmolality.", "High magnesium"], answer: 2 },
+      { id: 36, question: "៣៦. What is the primary physiological function of ADH? (មុខងារសរីរវិទ្យាចម្បងរបស់ ADH?)", options: ["Increase potassium retention.", "Maintain plasma sodium", "Maintain body water balance.", "Increase aldosterone release"], answer: 2 },
+      { id: 37, question: "៣៧. The osmolality of extracellular fluid is regulated to prevent: (osmolality ត្រូវបានគ្រប់គ្រងដើម្បីការពារ)?", options: ["Sodium gain", "Plasma loss.", "Cellular swelling or shrinking.", "Edema"], answer: 2 },
+      { id: 38, question: "៣៨. What happens to blood osmolality in severe dehydration? (blood osmolality ប្រែប្រួលដូចម្តេចក្នុងពេលខ្វះទឹកធ្ងន់ធ្ងរ?)", options: ["Decreases", "Stays constant.", "Increases.", "Drops temporarily"], answer: 2 },
+      { id: 39, question: "៣៩. Which ion accounts for 90-95% of the extracellular fluid's osmotic pressure? (ប្រភពអ៊ុយណាដែលបង្កើត 90-95% នៃ osmotic pressure ក្រៅកោសិកា?)", options: ["Potassium.", "Sodium.", "Calcium", "Chloride"], answer: 1 },
+      { id: 40, question: "៤០. Which hormone increases sodium reabsorption in the distal tubule? (អ័រម៉ូនណាកើន Na+ reabsorption ក្នុង distal tubule?)", options: ["ADH", "ANH.", "Aldosterone.", "Calcitonin"], answer: 2 },
+      { id: 41, question: "៤១. What effect does ANH have on sodium reabsorption? (ANH ប៉ះពាល់ sodium reabsorption ដូចម្តេច?)", options: ["Increases it.", "Decreases it.", "Has no effect", "Only affects potassium"], answer: 1 },
+      { id: 42, question: "៤២. What happens to sodium excretion when aldosterone levels are low? (ការបញ្ចេញ Na+ ប្រែប្រួលដូចម្តេចនៅពេល aldosterone ថយចុះ?)", options: ["Sodium retention increases", "Sodium is excreted in minimal amounts.", "Sodium excretion increases.", "Sodium moves into cells"], answer: 2 },
+      { id: 43, question: "៤៣. What is a major symptom of hypernatremia? (រោគសញ្ញាចម្បងរបស់ hypernatremia?)", options: ["Tetany", "Lethargy.", "Convulsions.", "Bradycardia"], answer: 1 },
+      { id: 44, question: "៤៤. A patient with Addison's disease may have: (អ្នកជំងឺ Addison's disease អាចមាន)?", options: ["Excess aldosterone.", "Low sodium and high potassium.", "High ADH", "Increased extracellular fluid volume"], answer: 1 },
+      { id: 45, question: "៤៥. Which hormone increases potassium secretion in the nephron? (អ័រម៉ូនណាកើន K+ secretion ក្នុង nephron?)", options: ["ADH.", "Aldosterone.", "Renin", "ANH"], answer: 1 },
+      { id: 46, question: "៤៦. What can result from hyperkalemia? (អ្វីអាចកើតចេញពី hyperkalemia?)", options: ["Increased smooth muscle tone.", "Muscle paralysis.", "Bradycardia", "Respiratory alkalosis"], answer: 1 },
+      { id: 47, question: "៤៧. What is the effect of aldosterone on potassium in the kidneys? (ផលប៉ះពាល់របស់ aldosterone លើ K+ ក្នុងតំរងនោម?)", options: ["Reabsorption.", "Secretion.", "Filtration", "Storage"], answer: 1 },
+      { id: 48, question: "៤៨. Which hormone increases blood calcium levels? (អ័រម៉ូនណាកើន calcium ក្នុងឈាម?)", options: ["ADH", "Calcitonin.", "PTH.", "ANH"], answer: 2 },
+      { id: 49, question: "៤៩. How does PTH raise extracellular calcium levels? (PTH ធ្វើឱ្យ calcium ក្រៅកោសិកាកើនឡើងដោយរបៀបណា?)", options: ["Decreasing bone breakdown", "Increasing calcium deposition in bone.", "Stimulating osteoclasts.", "Inhibiting calcium absorption in intestines"], answer: 2 },
+      { id: 50, question: "៥០. Which hormone lowers blood calcium levels by inhibiting osteoclasts? (អ័រម៉ូនណាថយ calcium ក្នុងឈាមដោយទប់ osteoclasts?)", options: ["PTH", "ADH.", "Calcitonin.", "Aldosterone"], answer: 2 },
+      { id: 51, question: "៥១. Hypocalcemia causes: (Hypocalcemia បណ្តាល)?", options: ["Weak pulse", "Muscle weakness.", "Spontaneous action potentials.", "Constipation"], answer: 2 },
+      { id: 52, question: "៥២. Which symptom is characteristic of hypocalcemia? (រោគសញ្ញាណាដែលជាលក្ខណៈពិសេសរបស់ hypocalcemia?)", options: ["Depression.", "Muscle spasms and tetany.", "Weight gain", "Fatigue"], answer: 1 },
+      { id: 53, question: "៥៣. What is a major symptom of hypercalcemia? (រោគសញ្ញាចម្បងរបស់ hypercalcemia?)", options: ["Tetany", "Muscle spasms.", "Fatigue and weakness.", "Diarrhea"], answer: 2 },
+      { id: 54, question: "៥៤. Low blood calcium due to parathyroid gland removal leads to: (Calcium ក្នុងឈាមទាបដោយសារដក parathyroid gland នឹងបណ្តាល)?", options: ["Hypercalcemia", "Tetany.", "Muscle flaccidity.", "Renal stone formation"], answer: 1 },
+      { id: 55, question: "៥៥. What happens when plasma magnesium levels increase beyond normal? (អ្វីកើតឡើងនៅពេល magnesium ក្នុងប្លាស្មាកើនជាងធម្មតា?)", options: ["Increased reabsorption", "More magnesium secreted.", "Reduced reabsorption, leading to increased urinary loss.", "Reabsorption in the proximal tubule stops"], answer: 2 },
+      { id: 56, question: "៥៦. Which of the following is a symptom of hypermagnesemia? (ចំណុចណាមួយជារោគសញ្ញារបស់ hypermagnesemia?)", options: ["Muscle tremors", "Hyperreflexia.", "Reduced respiration.", "Increased blood pressure"], answer: 2 },
+      { id: 57, question: "៥៧. What is a common cause of hypomagnesemia? (មូលហេតុទូទៅនៃ hypomagnesemia?)", options: ["Renal failure", "High protein diet.", "Alcoholism.", "High sodium intake"], answer: 2 },
+      { id: 58, question: "៥៨. Which electrolyte is the dominant anion in extracellular fluid? (អ្នកអ៊ុយអវិជ្ជមានចម្បងក្នុង extracellular fluid?)", options: ["Bicarbonate.", "Chloride.", "Phosphate", "Sulfate"], answer: 1 },
+      { id: 59, question: "៥៩. Chloride levels are mainly regulated along with which other ion? (Chloride ត្រូវបានគ្រប់គ្រងជាមួយអ្នកអ៊ុយណា?)", options: ["Potassium", "Calcium.", "Sodium.", "Magnesium"], answer: 2 },
+      { id: 60, question: "៦០. Which of the following promotes phosphate excretion in urine? (ចំណុចណាមួយជំរុញការបញ្ចេញ phosphate ក្នុងទឹកនោម?)", options: ["ADH", "Aldosterone.", "PTH.", "ANH"], answer: 2 },
+      { id: 61, question: "៦១. Phosphate plays a major role in: (Phosphate មានតួនាទីសំខាន់ក្នុង)?", options: ["Vitamin D synthesis", "Neural signaling.", "Osmotic pressure", "Enzyme regulation and energy transfer."], answer: 3 },
+      { id: 62, question: "៦២. What does pH measure? (pH វាស់អ្វី?)", options: ["Concentration of hydroxide ions.", "Concentration of hydrogen ions (H+).", "Oxygen content in plasma", "Water content in cells"], answer: 1 },
+      { id: 63, question: "៦៣. As pH decreases, the hydrogen ion concentration: (នៅពេល pH ថយចុះ ការប្រមូលផ្តុំ H+)?", options: ["Increases.", "Decreases", "Stays the same", "Is neutralized"], answer: 0 },
+      { id: 64, question: "៦៤. Which of the following acts to resist pH changes in body fluids? (ចំណុចណាមួយទប់ទល់ការផ្លាស់ប្តូរ pH ក្នុងរាវរាងកាយ?)", options: ["Red blood cells.", "Buffers.", "Antibodies", "Electrolytes"], answer: 1 },
+      { id: 65, question: "៦៥. What is the primary action of a base? (ការប្រតិបត្តិចម្បងរបស់ base?)", options: ["Release H+ into solution.", "Remove H+ from solution.", "Neutralize hydroxide ions", "Stimulate CO2 release"], answer: 1 },
+      { id: 66, question: "៦៦. Which of the following is a weak base? (ចំណុចណាមួយជា weak base?)", options: ["HCl", "NaOH.", "NH3", "H2CO3"], answer: 2 },
+      { id: 67, question: "៦៧. Which of the following best describes a strong acid? (ចំណុចណាមួយពណ៌នា strong acid បានល្អបំផុត?)", options: ["It releases few H+ ions.", "It dissolves slowly in water.", "It completely dissociates in solution.", "It neutralizes weak bases only"], answer: 2 },
+      { id: 68, question: "៦៨. What is the function of the bicarbonate buffer system? (មុខងាររបស់ bicarbonate buffer system?)", options: ["Neutralize ammonia.", "Bind Na+ and K+ ions.", "Maintain pH homeostasis.", "Release OH- ions"], answer: 2 },
+      { id: 69, question: "៦៩. How quickly does the respiratory system respond to acid-base imbalances? (ប្រព័ន្ធដង្ហើមឆ្លើយតបលឿនប៉ុណ្ណាក្នុងការជួសជុល acid-base?)", options: ["Within seconds.", "Minutes.", "Hours", "Days"], answer: 1 },
+      { id: 70, question: "៧០. What is the primary acid regulated by the respiratory system? (ប្រភពអាស៊ីតចម្បងដែលត្រូវបានគ្រប់គ្រងដោយប្រព័ន្ធដង្ហើម?)", options: ["Hydrochloric acid.", "Sulfuric acid.", "Carbonic acid (H2CO3).", "Lactic acid"], answer: 2 },
+      { id: 71, question: "៧១. Which organ system has the greatest capacity to regulate pH long-term? (ប្រព័ន្ធសរីរាង្គណាដែលមានសមត្ថភាពគ្រប់គ្រង pH រយៈពេលវែង?)", options: ["Respiratory.", "Nervous.", "Digestive.", "Renal."], answer: 3 },
+      { id: 72, question: "៧២. How do the kidneys regulate pH? (តំរងនោមគ្រប់គ្រង pH ដោយរបៀបណា?)", options: ["Secreting CO2", "Modulating bicarbonate reabsorption and H+ secretion.", "Altering blood glucose", "Increasing hemoglobin levels"], answer: 1 },
+      { id: 73, question: "៧៣. If blood pH decreases, the respiratory rate: (ប្រសិន blood pH ថយចុះ អត្រាដង្ហើម)?", options: ["Decreases.", "Increases.", "Remains constant", "Has no effect"], answer: 1 },
+      { id: 74, question: "៧៤. When blood becomes too acidic, which mechanism helps restore balance fastest? (នៅពេលឈាមមាន acid ខ្លាំង យន្តការណាជួសជុលលឿនបំផុត?)", options: ["Kidneys.", "Liver metabolism.", "Respiratory rate increase.", "Protein catabolism"], answer: 2 },
+      { id: 75, question: "៧៥. Which of the following occurs during respiratory compensation for metabolic acidosis? (ចំណុចណាកើតឡើងអំឡុងពេលការជួសជុលដង្ហើមសម្រាប់ metabolic acidosis?)", options: ["Slower breathing.", "Increased CO2 retention.", "Rapid, deep breathing.", "Reduced bicarbonate production"], answer: 2 },
+      { id: 76, question: "៧៦. Which condition can cause respiratory acidosis? (ស្ថានភាពណាអាចបណ្តាល respiratory acidosis?)", options: ["Hyperventilation.", "Hypoventilation.", "Vomiting", "Diarrhea"], answer: 1 },
+      { id: 77, question: "៧៧. In response to low pH, kidneys will: (ក្នុងការឆ្លើយតបនឹង pH ទាប តំរងនោមនឹង)?", options: ["Excrete bicarbonate.", "Reabsorb hydrogen ions.", "Reabsorb bicarbonate and secrete H+.", "Inhibit aldosterone"], answer: 2 },
+      { id: 78, question: "៧៨. Which of the following contributes to acid-base homeostasis during exercise? (ចំណុចណាជួយស្ថិរភាព acid-base អំឡុងការហាត់ប្រាណ?)", options: ["Increased urination.", "CO2 release through increased respiration.", "Renal shutdown", "Inhibition of bicarbonate production"], answer: 1 },
+      { id: 79, question: "៧៩. Carbonic acid forms when: (Carbonic acid បង្កើតឡើងនៅពេលណា?)", options: ["CO2 combines with water.", "Bicarbonate binds H+", "NH3 is secreted", "HCO3- is lost"], answer: 0 },
+      { id: 80, question: "៨០. In respiratory alkalosis, CO2 levels are: (ក្នុង respiratory alkalosis កម្រិត CO2)?", options: ["Elevated.", "Decreased.", "Unchanged", "Variable"], answer: 1 },
+      { id: 81, question: "៨១. Which buffer system is the most important in extracellular fluid? (ប្រព័ន្ធ buffer ណាដែលសំខាន់បំផុតក្នុង extracellular fluid?)", options: ["Phosphate.", "Protein.", "Bicarbonate.", "Ammonia"], answer: 2 },
+      { id: 82, question: "៨២. Prolonged hypoventilation may result in: (ការដង្ហើមយ៉ាប់យ៉ឺនរយៈពេលយូរអាចបណ្តាល)?", options: ["Respiratory alkalosis.", "Respiratory acidosis.", "Metabolic alkalosis", "Metabolic acidosis"], answer: 1 },
+      { id: 83, question: "៨៣. Which of the following buffers is most effective inside cells? (ប្រព័ន្ធ buffer ណាដែលមានប្រសិទ្ធភាពខ្ពស់បំផុតក្នុងកោសិកា?)", options: ["Bicarbonate buffer.", "Protein buffer.", "Phosphate buffer.", "Ammonia buffer"], answer: 1 },
+      { id: 84, question: "៨៤. Which acid is considered volatile and regulated by the lungs? (ប្រភពអាស៊ីតណាដែលជា volatile ហើយគ្រប់គ្រងដោយសួត?)", options: ["Sulfuric acid.", "Phosphoric acid.", "Carbonic acid.", "Lactic acid"], answer: 2 },
+      { id: 85, question: "៨៥. Which buffer system primarily works in the kidneys and urine? (ប្រព័ន្ធ buffer ណាដែលធ្វើការចម្បងក្នុងតំរងនោម?)", options: ["Bicarbonate buffer.", "Ammonia buffer.", "Protein buffer", "Carbonic acid buffer"], answer: 1 },
+      { id: 86, question: "៨៦. What is a likely compensatory response to metabolic acidosis? (ការឆ្លើយតបជួសជុលណាដែលទំនងជានឹងកើតក្នុង metabolic acidosis?)", options: ["Decreased respiration.", "Increased bicarbonate excretion.", "Increased respiratory rate.", "Increased urine pH"], answer: 2 },
+      { id: 87, question: "៨៧. Which condition is characterized by high blood pH and low CO2? (ស្ថានភាពណាដែលមាន pH ខ្ពស់ និង CO2 ទាប?)", options: ["Metabolic acidosis.", "Respiratory alkalosis.", "Respiratory acidosis", "Metabolic alkalosis"], answer: 1 },
+      { id: 88, question: "៨៨. What is a direct renal response to prolonged respiratory acidosis? (ការឆ្លើយតបតំរងនោមផ្ទាល់ចំពោះ respiratory acidosis រយៈពេលវែង?)", options: ["Decreased bicarbonate reabsorption.", "Increased H+ excretion.", "Decreased urine output", "Increased CO2 production"], answer: 1 },
+      { id: 89, question: "៨៩. During acidosis, proteins act as buffers by: (ក្នុង acidosis, proteins ធ្វើជា buffer ដោយ)?", options: ["Releasing Na+ ions.", "Binding H+ ions.", "Releasing OH- ions", "Reabsorbing CO2"], answer: 1 },
+      { id: 90, question: "៩០. What is the compensatory mechanism for chronic respiratory alkalosis? (យន្តការជួសជុលចំពោះ chronic respiratory alkalosis?)", options: ["Increase in H+ secretion.", "Renal bicarbonate excretion.", "Increased CO2 production", "Hypoventilation"], answer: 1 }
+    ];
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    const LABELS = ["A", "B", "C", "D", "E"];
+
+    export default function AnatomyQuiz() {
+      const [questions, setQuestions] = useState(allQuestions);
+      const [isRandom, setIsRandom] = useState(false);
+      const [current, setCurrent] = useState(0);
+      const [selected, setSelected] = useState(null);
+      const [answers, setAnswers] = useState({});
+      const [showResult, setShowResult] = useState(false);
+      const [submitted, setSubmitted] = useState(false);
+      const [reviewMode, setReviewMode] = useState(false);
+      const [reviewIndex, setReviewIndex] = useState(0);
+      const [started, setStarted] = useState(false);
+      const [quizCount, setQuizCount] = useState(90);
+      const [showAnswerKey, setShowAnswerKey] = useState(false);
+
+      const total = questions.length;
+      const answered = Object.keys(answers).length;
+      const q = questions[current];
+
+      function startQuiz(random, count) {
+        let pool = random ? shuffle(allQuestions) : [...allQuestions];
+        pool = pool.slice(0, count);
+        setQuestions(pool);
+        setIsRandom(random);
+        setCurrent(0);
+        setSelected(null);
+        setAnswers({});
+        setShowResult(false);
+        setSubmitted(false);
+        setReviewMode(false);
+        setStarted(true);
+        setShowAnswerKey(false);
+      }
+
+      function handleSelect(idx) {
+        if (submitted) return;
+        setSelected(idx);
+      }
+
+      function handleNext() {
+        const finalAns = { ...answers };
+        if (selected !== null) finalAns[current] = selected;
+        setAnswers(finalAns);
+        setSelected(null);
+        if (current < total - 1) {
+          const nextAns = finalAns[current + 1];
+          setSelected(nextAns !== undefined ? nextAns : null);
+          setCurrent(current + 1);
+        }
+      }
+
+      function handlePrev() {
+        if (current > 0) {
+          const finalAns = { ...answers };
+          if (selected !== null) finalAns[current] = selected;
+          setAnswers(finalAns);
+          setSelected(answers[current - 1] ?? null);
+          setCurrent(current - 1);
+        }
+      }
+
+      function handleSubmit() {
+        const finalAnswers = { ...answers };
+        if (selected !== null) finalAnswers[current] = selected;
+        setAnswers(finalAnswers);
+        setSubmitted(true);
+        setShowResult(true);
+      }
+
+      function handleRestart() {
+        setStarted(false);
+        setCurrent(0);
+        setSelected(null);
+        setAnswers({});
+        setShowResult(false);
+        setSubmitted(false);
+        setReviewMode(false);
+        setReviewIndex(0);
+        setQuizCount(90);
+        setShowAnswerKey(false);
+      }
+
+      function handleGoTo(idx) {
+        const finalAns = { ...answers };
+        if (selected !== null) finalAns[current] = selected;
+        setAnswers(finalAns);
+        setSelected(finalAns[idx] ?? null);
+        setCurrent(idx);
+      }
+
+      const score = submitted
+        ? questions.reduce((acc, q, i) => (answers[i] === q.answer ? acc + 1 : acc), 0)
+        : 0;
+      const percent = submitted ? Math.round((score / total) * 100) : 0;
+      const gradeColor = percent >= 80 ? "#22c55e" : percent >= 60 ? "#f59e0b" : "#ef4444";
+
+      // ── ANSWER KEY SCREEN ──
+      if (showAnswerKey) {
+        return (
+          <div style={styles.page}>
+            <div style={styles.card}>
+              <div style={styles.header}>
+                <div>
+                  <div style={styles.title}>🔑 Answer Key (ចម្លើយ)</div>
+                  <div style={styles.subtitle}>QCM Anatomy 2 — 90 Questions</div>
+                </div>
+              </div>
+              <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+                {allQuestions.map((q, i) => (
+                  <div key={q.id} style={{ background: "#f8fafc", padding: 12, borderRadius: 10, border: "1px solid #e2e8f0" }}>
+                    <div style={{ fontWeight: 600, fontSize: 13, color: "#1e293b", marginBottom: 6 }}>{q.question}</div>
+                    <div style={{ color: "#16a34a", fontWeight: 700, fontSize: 13, background: "#dcfce7", display: "inline-block", padding: "4px 10px", borderRadius: 6 }}>
+                      ✅ {LABELS[q.answer]}. {q.options[q.answer]}
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <button style={{ ...styles.btnPrimary, width: "100%", marginTop: 20 }} onClick={() => setShowAnswerKey(false)}>
+                ↩ ត្រឡប់ទំព័រដើម
+              </button>
+            </div>
+          </div>
+        );
+      }
+
+      // ── START SCREEN ──
+      if (!started) {
+        return (
+          <div style={styles.page}>
+            <div style={{ ...styles.card, textAlign: "center" }}>
+              <div style={{ fontSize: 48, marginBottom: 8 }}>🧬</div>
+              <h1 style={{ ...styles.title, fontSize: 22, marginBottom: 4 }}>QCM Anatomy 2</h1>
+              <p style={{ color: "#64748b", fontSize: 13, marginBottom: 4 }}>
+                Dr. Chhum Chhengkong — Norton University
+              </p>
+              <p style={{ color: "#7c3aed", fontSize: 14, fontWeight: 600, marginBottom: 20 }}>
+                អ្នកបង្កើត: Ay Visal
+              </p>
+
+              <button 
+                style={{ ...styles.btnSecondary, width: "100%", marginBottom: 16, background: "#f0fdf4", color: "#166534", border: "1.5px solid #86efac", fontWeight: 700 }} 
+                onClick={() => setShowAnswerKey(true)}
+              >
+                🔑 មើល Answer Key (ចម្លើយ)
+              </button>
+
+              <div style={styles.modeCard}>
+                <div style={styles.modeTitle}>🎯 ជ្រើសរើសចំនួនសំណួរ</div>
+                <div style={{ display: "flex", gap: 8, flexWrap: "wrap", justifyContent: "center", marginBottom: 16 }}>
+                  {[10, 20, 30, 50, 90].map(n => (
+                    <button
+                      key={n}
+                      style={{ ...styles.countBtn, background: quizCount === n ? "#7c3aed" : "#f1f5f9", color: quizCount === n ? "#fff" : "#475569", border: quizCount === n ? "2px solid #5b21b6" : "2px solid transparent" }}
+                      onClick={() => setQuizCount(n)}
+                    >
+                      {n}
+                    </button>
+                  ))}
+                </div>
+
+                <div style={{ display: "flex", gap: 12, flexDirection: "column" }}>
+                  <button style={styles.btnStart} onClick={() => startQuiz(false, quizCount)}>
+                    📋 ប្រឡងតាមលំដាប់ ({quizCount} សំណួរ)
+                  </button>
+                  <button style={{ ...styles.btnStart, background: "linear-gradient(135deg, #f59e0b, #fbbf24)" }} onClick={() => startQuiz(true, quizCount)}>
+                    🔀 ប្រឡងតាមចៃដន្យ ({quizCount} សំណួរ)
+                  </button>
+                </div>
+              </div>
+
+              <div style={styles.infoRow}>
+                <div style={styles.infoBox}><span style={{ fontSize: 18 }}>💧</span><br />ទឹករ៉ែ & អ័រម៉ូន</div>
+                <div style={styles.infoBox}><span style={{ fontSize: 18 }}>🧪</span><br />pH & Buffer</div>
+                <div style={styles.infoBox}><span style={{ fontSize: 18 }}>⚡</span><br />អ៊ុយ (Ions)</div>
+              </div>
+            </div>
+          </div>
+        );
+      }
+
+      // ── RESULT SCREEN ──
+      if (showResult && !reviewMode) {
+        return (
+          <div style={styles.page}>
+            <div style={styles.card}>
+              <div style={styles.resultHeader}>
+                <div style={{ fontSize: 48, marginBottom: 8 }}>
+                  {percent >= 80 ? "🎉" : percent >= 60 ? "📚" : "💪"}
+                </div>
+                <h2 style={{ ...styles.title, fontSize: 22, marginBottom: 4 }}>លទ្ធផលប្រឡង</h2>
+                <div style={{ fontSize: 12, color: "#94a3b8", marginBottom: 8 }}>
+                  {isRandom ? "🔀 ចៃដន្យ" : "📋 លំដាប់"} • {total} សំណួរ
+                </div>
+                <div style={{ ...styles.score, color: gradeColor }}>{score} / {total}</div>
+                <div style={{ fontSize: 28, fontWeight: 700, color: gradeColor }}>{percent}%</div>
+                <div style={styles.gradeLabel}>
+                  {percent >= 80 ? "ល្អណាស់! 🌟" : percent >= 60 ? "ល្អ! ត្រូវការទប់ 📖" : "ត្រូវការអានបន្ថែម 📚"}
+                </div>
+              </div>
+
+              <div style={styles.statsRow}>
+                <div style={styles.statBox}>
+                  <div style={{ color: "#22c55e", fontSize: 22, fontWeight: 700 }}>{score}</div>
+                  <div style={styles.statLabel}>ត្រឹមត្រូវ</div>
+                </div>
+                <div style={styles.statBox}>
+                  <div style={{ color: "#ef4444", fontSize: 22, fontWeight: 700 }}>{total - score}</div>
+                  <div style={styles.statLabel}>ខុស</div>
+                </div>
+                <div style={styles.statBox}>
+                  <div style={{ color: "#6366f1", fontSize: 22, fontWeight: 700 }}>{total}</div>
+                  <div style={styles.statLabel}>សរុប</div>
+                </div>
+              </div>
+
+              <div style={styles.btnRow}>
+                <button style={styles.btnPrimary} onClick={() => { setReviewMode(true); setReviewIndex(0); }}>
+                  ពិនិត្យចម្លើយ
+                </button>
+              </div>
+              <div style={styles.btnRow}>
+                <button style={{ ...styles.btnSecondary, flex: 1 }} onClick={() => startQuiz(false, quizCount)}>
+                  📋 ម្តងទៀត
+                </button>
+                <button style={{ ...styles.btnSecondary, flex: 1, background: "#fef3c7", color: "#92400e" }} onClick={() => startQuiz(true, quizCount)}>
+                  🔀 ចៃដន្យ
+                </button>
+              </div>
+              <button style={{ ...styles.btnSecondary, width: "100%", marginTop: 4 }} onClick={handleRestart}>
+                🏠 ត្រឡប់ទំព័រដើម
+              </button>
+            </div>
+          </div>
+        );
+      }
+
+      // ── REVIEW SCREEN ──
+      if (reviewMode) {
+        const rq = questions[reviewIndex];
+        const userAns = answers[reviewIndex];
+        const isCorrect = userAns === rq.answer;
+        return (
+          <div style={styles.page}>
+            <div style={styles.card}>
+              <div style={styles.topBar}>
+                <span style={styles.badge}>ពិនិត្យ {reviewIndex + 1}/{total}</span>
+                <span style={{ ...styles.badge, background: isCorrect ? "#dcfce7" : "#fee2e2", color: isCorrect ? "#16a34a" : "#dc2626" }}>
+                  {isCorrect ? "✓ ត្រឹមត្រូវ" : "✗ ខុស"}
+                </span>
+              </div>
+              <div style={styles.qNumber}>សំណួរ #{rq.id}</div>
+              <h3 style={styles.qText}>{rq.question}</h3>
+              <div style={styles.options}>
+                {rq.options.map((opt, i) => {
+                  let bg = "#f8fafc", border = "1.5px solid #e2e8f0", color = "#1e293b";
+                  if (i === rq.answer) { bg = "#dcfce7"; border = "2px solid #22c55e"; color = "#166534"; }
+                  else if (i === userAns) { bg = "#fee2e2"; border = "2px solid #ef4444"; color = "#991b1b"; }
+                  return (
+                    <div key={i} style={{ ...styles.option, background: bg, border, color }}>
+                      <span style={{ ...styles.optLabel, background: i === rq.answer ? "#22c55e" : i === userAns ? "#ef4444" : "#e2e8f0", color: (i === rq.answer || i === userAns) ? "#fff" : "#475569" }}>
+                        {LABELS[i]}
+                      </span>
+                      <span>{opt}</span>
+                      {i === rq.answer && <span style={{ marginLeft: "auto", fontSize: 16 }}>✅</span>}
+                      {i === userAns && i !== rq.answer && <span style={{ marginLeft: "auto", fontSize: 16 }}>❌</span>}
+                    </div>
+                  );
+                })}
+              </div>
+              {!isCorrect && userAns === undefined && (
+                <div style={{ ...styles.correctNote, background: "#fef9c3", borderColor: "#fde047", color: "#713f12" }}>
+                  ⚠️ មិនបានឆ្លើយ | ចម្លើយ: <strong>{LABELS[rq.answer]}</strong>
+                </div>
+              )}
+              {!isCorrect && userAns !== undefined && (
+                <div style={styles.correctNote}>
+                  ✅ ចម្លើយ: <strong>{LABELS[rq.answer]}. {rq.options[rq.answer]}</strong>
+                </div>
+              )}
+              <div style={styles.btnRow}>
+                <button style={styles.btnSecondary} disabled={reviewIndex === 0} onClick={() => setReviewIndex(reviewIndex - 1)}>← មុន</button>
+                {reviewIndex < total - 1
+                  ? <button style={styles.btnPrimary} onClick={() => setReviewIndex(reviewIndex + 1)}>បន្ទាប់ →</button>
+                  : <button style={styles.btnPrimary} onClick={() => { setShowResult(true); setReviewMode(false); }}>ត្រឡប់ ↩</button>
+                }
+              </div>
+            </div>
+          </div>
+        );
+      }
+
+      // ── QUIZ SCREEN ──
+      return (
+        <div style={styles.page}>
+          <div style={styles.card}>
+            <div style={styles.header}>
+              <div>
+                <div style={styles.title}>QCM Anatomy 2</div>
+                <div style={styles.subtitle}>{isRandom ? "🔀 ចៃដន្យ" : "📋 លំដាប់"} • {total} សំណួរ • by Ay Visal</div>
+              </div>
+              <div style={styles.badge}>{current + 1} / {total}</div>
+            </div>
+
+            <div style={styles.progressBg}>
+              <div style={{ ...styles.progressFill, width: `${((current + 1) / total) * 100}%` }} />
+            </div>
+
+            <div style={styles.qNumber}>
+              សំណួរ #{q.id}
+              {isRandom && <span style={{ marginLeft: 8, fontSize: 10, color: "#a78bfa" }}>🔀</span>}
+            </div>
+            <h3 style={styles.qText}>{q.question}</h3>
+
+            <div style={styles.options}>
+              {q.options.map((opt, i) => {
+                const isSelected = selected === i;
+                return (
+                  <button
+                    key={i}
+                    style={{
+                      ...styles.option,
+                      background: isSelected ? "#ede9fe" : "#f8fafc",
+                      border: isSelected ? "2px solid #7c3aed" : "1.5px solid #e2e8f0",
+                      color: isSelected ? "#4c1d95" : "#1e293b",
+                      cursor: "pointer",
+                      transform: isSelected ? "scale(1.01)" : "scale(1)",
+                      transition: "all 0.15s ease",
+                      textAlign: "left",
+                    }}
+                    onClick={() => handleSelect(i)}
+                  >
+                    <span style={{ ...styles.optLabel, background: isSelected ? "#7c3aed" : "#e2e8f0", color: isSelected ? "#fff" : "#475569" }}>
+                      {LABELS[i]}
+                    </span>
+                    <span>{opt}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div style={styles.btnRow}>
+              <button style={styles.btnSecondary} disabled={current === 0} onClick={handlePrev}>← ត្រឡប់</button>
+              {current < total - 1
+                ? <button style={styles.btnPrimary} onClick={handleNext}>បន្ទាប់ →</button>
+                : <button style={styles.btnSubmit} onClick={handleSubmit}>ដាក់ស្នើ ✓</button>
+              }
+            </div>
+
+            <div style={styles.gridLabel}>បានឆ្លើយ {answered}/{total}</div>
+            <div style={styles.grid}>
+              {questions.map((_, i) => {
+                const isAnsweredQ = answers[i] !== undefined;
+                const isCurrent = i === current;
+                return (
+                  <button key={i} style={{
+                    ...styles.gridBtn,
+                    background: isCurrent ? "#7c3aed" : isAnsweredQ ? "#ddd6fe" : "#f1f5f9",
+                    color: isCurrent ? "#fff" : isAnsweredQ ? "#4c1d95" : "#64748b",
+                    border: isCurrent ? "2px solid #5b21b6" : "1.5px solid transparent",
+                    fontWeight: isCurrent ? 700 : 500,
+                  }} onClick={() => handleGoTo(i)}>
+                    {i + 1}
+                  </button>
+                );
+              })}
+            </div>
+            <button style={{ ...styles.btnSecondary, width: "100%", marginTop: 12, fontSize: 12 }} onClick={handleRestart}>
+              🏠 ត្រឡប់ទំព័រដើម
+            </button>
+          </div>
+        </div>
+      );
+    }
+
+    const styles = {
+      page: { minHeight: "100vh", background: "linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%)", display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "16px 8px", fontFamily: "'Noto Sans Khmer', 'Segoe UI', system-ui, sans-serif" },
+      card: { background: "#fff", borderRadius: 20, boxShadow: "0 8px 32px rgba(124,58,237,0.12)", padding: "20px 16px", width: "100%", maxWidth: "100%", boxSizing: "border-box" },
+      header: { display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 16 },
+      title: { fontSize: 18, fontWeight: 700, color: "#4c1d95", margin: 0 },
+      subtitle: { fontSize: 11, color: "#94a3b8", marginTop: 2 },
+      badge: { background: "#ede9fe", color: "#5b21b6", borderRadius: 20, padding: "4px 12px", fontSize: 13, fontWeight: 600, whiteSpace: "nowrap" },
+      progressBg: { height: 6, borderRadius: 99, background: "#ede9fe", marginBottom: 20, overflow: "hidden" },
+      progressFill: { height: "100%", borderRadius: 99, background: "linear-gradient(90deg, #7c3aed, #a78bfa)", transition: "width 0.3s ease" },
+      qNumber: { fontSize: 11, color: "#a78bfa", fontWeight: 700, letterSpacing: 1, textTransform: "uppercase", marginBottom: 6 },
+      qText: { fontSize: 15, fontWeight: 600, color: "#1e293b", lineHeight: 1.6, marginBottom: 16 },
+      options: { display: "flex", flexDirection: "column", gap: 10, marginBottom: 20 },
+      option: { display: "flex", alignItems: "flex-start", gap: 10, padding: "12px 12px", borderRadius: 12, width: "100%", fontSize: 13, lineHeight: 1.5, cursor: "pointer", border: "none" },
+      optLabel: { minWidth: 28, height: 28, borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: 13, flexShrink: 0 },
+      btnRow: { display: "flex", gap: 10, justifyContent: "space-between", marginBottom: 12 },
+      btnPrimary: { flex: 1, background: "linear-gradient(135deg, #7c3aed, #a78bfa)", color: "#fff", border: "none", borderRadius: 12, padding: "14px 20px", fontSize: 14, fontWeight: 600, cursor: "pointer" },
+      btnSecondary: { flex: 1, background: "#f1f5f9", color: "#475569", border: "none", borderRadius: 12, padding: "14px 20px", fontSize: 14, fontWeight: 600, cursor: "pointer" },
+      btnSubmit: { flex: 1, background: "linear-gradient(135deg, #059669, #34d399)", color: "#fff", border: "none", borderRadius: 12, padding: "14px 20px", fontSize: 14, fontWeight: 700, cursor: "pointer" },
+      btnStart: { background: "linear-gradient(135deg, #7c3aed, #a78bfa)", color: "#fff", border: "none", borderRadius: 14, padding: "16px 24px", fontSize: 15, fontWeight: 700, cursor: "pointer", width: "100%" },
+      gridLabel: { fontSize: 11, color: "#94a3b8", fontWeight: 600, textTransform: "uppercase", letterSpacing: 1, marginBottom: 8 },
+      grid: { display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(32px, 1fr))", gap: 5, marginBottom: 8 },
+      gridBtn: { borderRadius: 7, border: "none", padding: "8px 0", fontSize: 11, cursor: "pointer" },
+      legend: { display: "flex", alignItems: "center", fontSize: 11, color: "#64748b", marginBottom: 4 },
+      dot: { display: "inline-block", width: 10, height: 10, borderRadius: 3, marginRight: 4 },
+      resultHeader: { textAlign: "center", marginBottom: 20 },
+      score: { fontSize: 36, fontWeight: 800, marginBottom: 4 },
+      gradeLabel: { fontSize: 16, color: "#64748b", marginTop: 4 },
+      statsRow: { display: "flex", gap: 12, marginBottom: 20 },
+      statBox: { flex: 1, background: "#f8fafc", borderRadius: 12, padding: "12px 8px", textAlign: "center", border: "1.5px solid #e2e8f0" },
+      statLabel: { fontSize: 11, color: "#64748b", marginTop: 2 },
+      correctNote: { background: "#f0fdf4", border: "1px solid #86efac", borderRadius: 10, padding: "10px 14px", fontSize: 13, color: "#166534", marginBottom: 16 },
+      topBar: { display: "flex", justifyContent: "space-between", marginBottom: 12 },
+      modeCard: { background: "#f8fafc", borderRadius: 16, padding: "20px 16px", marginBottom: 20, border: "1.5px solid #e2e8f0" },
+      modeTitle: { fontSize: 14, fontWeight: 700, color: "#4c1d95", marginBottom: 14 },
+      countBtn: { borderRadius: 10, border: "2px solid transparent", padding: "8px 14px", fontSize: 13, fontWeight: 600, cursor: "pointer" },
+      infoRow: { display: "flex", gap: 10 },
+      infoBox: { flex: 1, background: "#f5f3ff", borderRadius: 12, padding: "12px 8px", textAlign: "center", fontSize: 11, color: "#5b21b6", fontWeight: 600, border: "1px solid #ddd6fe" },
+    };
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<AnatomyQuiz />);
+  </script>
+</body>
+</html>
